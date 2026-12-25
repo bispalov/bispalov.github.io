@@ -187,7 +187,7 @@ const site = n => `https://bispalov.github.io/${n}/`, repo = n => `https://githu
 const PAGE = document.documentElement.dataset.page || '', ROOT = PAGE ? '../' : '';
 let lang = PAGE;
 if (!lang) try { lang = localStorage.getItem('site.lang') || '' } catch (e) {}
-if (!T[lang]) lang = (navigator.languages || [navigator.language || 'uk']).map(l => l.slice(0, 2)).find(l => T[l]) || 'uk';
+if (!T[lang]) lang = (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2)).find(l => T[l]) || 'en';
 const draw = () => {
   const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
   $('nav').innerHTML = [['apps', t.apps], ['how', t.how], ['about', t.trust]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join('');
