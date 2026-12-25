@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Застосунки для мовлення, слуху й зору</title>
-<meta name="claude:search" content="A one-page site that presents five free apps for people with speech, hearing, sight or colour vision difficulties. Visitors pick what is hard for them, read about the matching app, open it in the browser or download the Android APK, also by QR code. Dark page that opens with an evening table scene with a phone, glasses and a cup, then large coloured panels, big type, in Ukrainian, Russian and English. App landing page, download page.">
+<meta name="claude:search" content="A one-page site that presents five free apps for people with speech, hearing, sight or colour vision difficulties. Visitors pick what is hard for them, read about the matching app, open it in the browser or download the Android APK, also by QR code. Dark page that opens with an evening table scene with a phone, glasses and a cup, then coloured tiles with a photo-like still life for each app, big type, in Ukrainian, Russian and English. App landing page, download page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="П’ять безкоштовних застосунків для людей з порушеннями мовлення, слуху, зору й кольоросприйняття: у браузері або для Android.">
 <meta name="theme-color" content="#12181f">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bispalov.github.io/">
 <meta property="og:title" content="Застосунки для мовлення, слуху й зору">
-<meta property="og:description" content="П’ять безкоштовних застосунків для тих, кому важко говорити, чути або розрізняти кольори. Українською, російською та англійською.">
+<meta property="og:description" content="П’ять безкоштовних застосунків для тих, кому важко говорити, чути, бачити або розрізняти кольори. Українською, російською та англійською.">
 <meta property="og:image" content="https://bispalov.github.io/img/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -44,15 +44,23 @@ header nav a:hover{text-decoration:underline}
 .hero h1{font-size:clamp(32px,3.7vw,48px)}
 .hero p{margin-top:16px;font-size:19px;color:var(--ink)}
 .top{padding-block:24px clamp(28px,4vw,56px)}
-#pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-#pick a{grid-column:span 2;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding:20px;border-radius:22px;background:var(--c);text-decoration:none}
-#pick a:nth-child(-n+2){grid-column:span 3;min-height:260px}
-#pick svg{position:absolute;right:-8px;top:-12px;width:150px;height:150px;transition:transform .25s}
-#pick a:nth-child(-n+2) svg{width:210px;height:210px}
-#pick a:hover svg{transform:scale(1.06)}
-#pick b{position:relative;font-weight:800;font-size:clamp(22px,2.3vw,28px);line-height:1.12;max-width:13em}
-#pick span{position:relative;margin-top:6px;font-size:17px}
-.app{background:var(--c);padding-block:clamp(34px,5vw,68px)}
+#pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+#pick a{grid-column:span 2;overflow:hidden;display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(180deg,var(--d) 48%,var(--e));text-decoration:none}
+#pick [href="#seesay"],#seesay{--d:#1e1919;--e:#1f3e8e}
+#pick [href="#govorim"],#govorim{--d:#382920;--e:#244150}
+#pick [href="#myvoice"],#myvoice{--d:#151618;--e:#195035}
+#pick [href="#speechrehab"],#speechrehab{--d:#302019;--e:#184d8f}
+#pick [href="#seecolor"],#seecolor{--d:#2b1e1b;--e:#53255d}
+#pick a:nth-child(-n+2){grid-column:span 3}
+#pick .ph{overflow:hidden;height:250px;margin-bottom:-34px;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#pick a:nth-child(-n+2) .ph{height:285px}
+#pick .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+#pick a:hover img{transform:scale(1.04)}
+#pick .tx{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 20px 18px}
+#pick b{font-weight:800;font-size:clamp(22px,2.1vw,27px);line-height:1.14;text-wrap:balance}
+#pick .nm{display:flex;align-items:center;gap:10px;font-size:18px}
+#pick svg{flex:none;width:40px;height:40px}
+.app{background:linear-gradient(var(--bg),var(--e) 38%,var(--e) 62%,var(--bg));padding-block:clamp(34px,5vw,68px)}
 .app .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,6vw,90px);align-items:center}
 .app .hd{display:flex;align-items:center;gap:18px;margin-bottom:18px}
 .app .hd svg{flex:none;width:92px;height:92px}
@@ -84,10 +92,10 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:16px}
 footer p+p{margin-top:8px}
 footer a{color:var(--ink)}
 @media(max-width:760px){.hero{display:block;min-height:0;padding:0 0 4px}.hero img{position:static;height:clamp(170px,46vw,320px);object-position:100% 50%}.hero::after{inset:0 0 auto;height:clamp(170px,46vw,320px);background:linear-gradient(rgba(18,24,31,0) 65%,#12181f)}.hero h1,.hero p{max-width:none}.hero h1{margin-top:10px}}
-@media(max-width:900px){#pick a,#pick a:nth-child(-n+2){grid-column:span 3;min-height:235px}#pick a:first-child{grid-column:span 6}#pick a:nth-child(2) svg{width:150px;height:150px}.app .in{grid-template-columns:minmax(0,1fr)}.get{max-width:480px}}
-@media(max-width:560px){header nav a:not([href="#how"]){display:none}header nav a{text-decoration:underline;text-underline-offset:4px}#pick a,#pick a:nth-child(-n+2),#pick a:first-child{grid-column:span 6;min-height:122px;padding:16px 112px 16px 18px;justify-content:center}#pick svg,#pick a:nth-child(-n+2) svg{width:112px;height:112px;right:-8px;top:50%;margin-top:-56px}#pick b{font-size:22px}.how .two,.trust .g{grid-template-columns:minmax(0,1fr)}.app .hd svg{width:72px;height:72px}.app .who{font-size:19px}}
-@media(max-width:350px){#pick a,#pick a:nth-child(-n+2),#pick a:first-child{padding-right:88px}#pick svg,#pick a:nth-child(-n+2) svg{width:84px;height:84px;margin-top:-42px}#pick b{font-size:19px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pick svg{transition:none}}
+@media(max-width:900px){#pick a,#pick a:nth-child(-n+2){grid-column:span 3}#pick a:first-child{grid-column:span 6}#pick a:nth-child(2) .ph{height:250px}#pick a:first-child .ph{height:clamp(270px,48vw,400px)}.app .in{grid-template-columns:minmax(0,1fr)}.get{max-width:480px}}
+@media(max-width:560px){header nav a:not([href="#how"]){display:none}header nav a{text-decoration:underline;text-underline-offset:4px}#pick a,#pick a:nth-child(-n+2),#pick a:first-child{grid-column:span 6;flex-direction:row-reverse;min-height:148px;background:linear-gradient(90deg,var(--e) 30%,var(--d) 78%)}#pick .ph,#pick a:nth-child(-n+2) .ph,#pick a:first-child .ph{flex:none;width:47%;height:auto;margin:0 0 0 -12%;position:relative;-webkit-mask-image:linear-gradient(270deg,#000 62%,transparent);mask-image:linear-gradient(270deg,#000 62%,transparent)}#pick .ph img{position:absolute;inset:0;object-position:var(--p,50%) 50%}#pick .tx{padding:14px 12px 14px 16px}#pick b{font-size:20px}#pick .nm{font-size:16px;gap:8px;line-height:1.2}#pick svg{width:34px;height:34px}.how .two,.trust .g{grid-template-columns:minmax(0,1fr)}.app .hd svg{width:72px;height:72px}.app .who{font-size:19px}}
+@media(max-width:350px){#pick .ph,#pick a:nth-child(-n+2) .ph,#pick a:first-child .ph{width:43%}#pick b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pick .ph img{transition:none}}
 </style>
 </head>
 <body>
@@ -102,7 +110,7 @@ const APPS = [['SeeSay', 4], ['Govorim', 4], ['MyVoice', 4], ['SpeechRehab', 4],
 const T = {
 uk: {
   title: 'Застосунки для мовлення, слуху й зору', apps: 'Застосунки', how: 'Як установити', trust: 'Про проєкт',
-  h1: 'П’ять застосунків для тих, кому важко говорити, чути або розрізняти кольори',
+  h1: 'П’ять застосунків для тих, кому важко говорити, чути, бачити або розрізняти кольори',
   lead: 'Безкоштовно, без реклами й реєстрації. Відкриваються в браузері або встановлюються на Android. Оберіть, що зараз важко:',
   apk: 'Завантажити для Android', apkS: 'Файл APK, ≈{n} МБ', web: 'Відкрити в браузері', webS: 'Нічого не встановлювати', qr: 'QR-код для іншого телефону', qrW: 'У браузері: iPhone та Android', qrA: 'Файл APK: лише Android', warn: {SeeColor: 'Телефон може помилитися. Не покладайтеся лише на нього, коли переходите дорогу.'}, code: 'Код і опис на GitHub',
   a: {
@@ -120,7 +128,7 @@ uk: {
 },
 ru: {
   title: 'Приложения для речи, слуха и зрения', apps: 'Приложения', how: 'Как установить', trust: 'О проекте',
-  h1: 'Пять приложений для тех, кому трудно говорить, слышать или различать цвета',
+  h1: 'Пять приложений для тех, кому трудно говорить, слышать, видеть или различать цвета',
   lead: 'Бесплатно, без рекламы и регистрации. Открываются в браузере или устанавливаются на Android. Выберите, что сейчас трудно:',
   apk: 'Скачать для Android', apkS: 'Файл APK, ≈{n} МБ', web: 'Открыть в браузере', webS: 'Ничего не устанавливать', qr: 'QR-код для другого телефона', qrW: 'В браузере: iPhone и Android', qrA: 'Файл APK: только Android', warn: {SeeColor: 'Телефон может ошибиться. Не полагайтесь только на него при переходе дороги.'}, code: 'Код и описание на GitHub',
   a: {
@@ -138,7 +146,7 @@ ru: {
 },
 en: {
   title: 'Apps for speech, hearing and sight', apps: 'Apps', how: 'How to install', trust: 'About',
-  h1: 'Five apps for people who find it hard to speak, hear or tell colours apart',
+  h1: 'Five apps for people who find it hard to speak, hear, see or tell colours apart',
   lead: 'Free, no ads, no sign-up. Open them in the browser or install them on Android. Choose what is hard right now:',
   apk: 'Download for Android', apkS: 'APK file, ≈{n} MB', web: 'Open in the browser', webS: 'Nothing to install', qr: 'QR code for another phone', qrW: 'In the browser: iPhone and Android', qrA: 'APK file: Android only', warn: {SeeColor: 'The phone can be wrong. Don’t rely on it alone when crossing the road.'}, code: 'Code and details on GitHub',
   a: {
@@ -175,7 +183,7 @@ const draw = () => {
   $('nav').innerHTML = [['apps', t.apps], ['how', t.how], ['about', t.trust]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join('');
   $('langs').innerHTML = [['uk', 'Укр', 'Українська'], ['ru', 'Рус', 'Русский'], ['en', 'Eng', 'English']].map(([l, s, f]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${f}" aria-pressed="${l === lang}">${s}</button>`).join('');
   $('main').innerHTML = `<section class="hero"><img src="img/hero-table.jpg" alt=""><div class="in"><h1>${t.h1}</h1><p>${t.lead}</p></div></section><section class="top" id="apps"><div class="in"><div id="pick">` +
-    APPS.map(([n]) => `<a href="#${n.toLowerCase()}" style="--c:var(--${n.toLowerCase()})">${pic(n)}<b>${t.a[n][0]}</b><span>${t.a[n][1]}</span></a>`).join('') + '</div></div></section>' +
+    APPS.map(([n]) => `<a href="#${n.toLowerCase()}" style="--c:var(--${n.toLowerCase()})"><span class="ph"><img src="img/tile-${n.toLowerCase()}.jpg" width="1120" height="560" alt=""></span><span class="tx"><b>${t.a[n][0]}</b><span class="nm">${pic(n)}${t.a[n][1]}</span></span></a>`).join('') + '</div></div></section>' +
     APPS.map(([n, mb]) => { const [, name, who, f] = t.a[n], k = n.toLowerCase(); return `<section class="app" id="${k}" style="--c:var(--${k})"><div class="in"><div><div class="hd">${pic(n)}<h2>${name}</h2></div><p class="who">${who}</p><ul>${li(f)}</ul>${t.warn[n] ? `<p class="warn">${t.warn[n]}</p>` : ''}</div>
 <div class="get"><a class="btn apk" href="${apk(n)}">${t.apk}<small>${t.apkS.replace('{n}', mb)}</small></a><a class="btn" href="${site(n)}">${t.web}<small>${t.webS}</small></a>
 <details><summary>${t.qr}</summary><div class="qr">${[['web', t.qrW], ['apk', t.qrA]].map(([q, c]) => `<figure><img src="img/${k}-${q}.png" width="410" height="410" loading="lazy" alt="${name}. ${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div></details><a href="${repo(n)}">${t.code}</a></div></div></section>` }).join('') +
