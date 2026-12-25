@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bispalov.github.io/sitemap.xml

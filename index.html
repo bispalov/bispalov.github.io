@@ -2,10 +2,15 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>Застосунки для мовлення, слуху й зору</title>
+<title>Безкоштовні застосунки для мовлення, слуху й зору: Android і браузер</title>
 <meta name="claude:search" content="A one-page site that presents five free apps for people with speech, hearing, sight or colour vision difficulties. Visitors pick what is hard for them, read about the matching app, open it in the browser or download the Android APK, also by QR code. Dark page that opens with an evening table scene with a phone, glasses and a cup, then coloured tiles with a photo-like still life for each app, big type, in Ukrainian, Russian and English. App landing page, download page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="П’ять безкоштовних застосунків для людей з порушеннями мовлення, слуху, зору й кольоросприйняття: у браузері або для Android.">
+<meta name="description" content="П’ять безкоштовних застосунків: спілкування при афазії та без голосу, мовлення співрозмовника текстом, вправи для мовлення, лупа, читання тексту вголос і назви кольорів при дальтонізмі.">
+<!--seo--><link rel="canonical" href="https://bispalov.github.io/"><!--/seo-->
+<link rel="alternate" hreflang="uk" href="https://bispalov.github.io/uk/">
+<link rel="alternate" hreflang="ru" href="https://bispalov.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://bispalov.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://bispalov.github.io/">
 <meta name="theme-color" content="#12181f">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon.png">
@@ -109,7 +114,8 @@ footer a{color:var(--ink)}
 const APPS = [['SeeSay', 4], ['Govorim', 4], ['MyVoice', 4], ['SpeechRehab', 4], ['SeeColor', 15]];   // репозиторій, розмір APK у МБ
 const T = {
 uk: {
-  title: 'Застосунки для мовлення, слуху й зору', apps: 'Застосунки', how: 'Як установити', trust: 'Про проєкт',
+  title: 'Безкоштовні застосунки для мовлення, слуху й зору: Android і браузер',
+  desc: 'П’ять безкоштовних застосунків: спілкування при афазії та без голосу, мовлення співрозмовника текстом, вправи для мовлення, лупа, читання тексту вголос і назви кольорів при дальтонізмі.', apps: 'Застосунки', how: 'Як установити', trust: 'Про проєкт',
   h1: 'П’ять застосунків для тих, кому важко говорити, чути, бачити або розрізняти кольори',
   lead: 'Безкоштовно, без реклами й реєстрації. Відкриваються в браузері або встановлюються на Android. Оберіть, що зараз важко:',
   apk: 'Завантажити для Android', apkS: 'Файл APK, ≈{n} МБ', web: 'Відкрити в браузері', webS: 'Нічого не встановлювати', qr: 'QR-код для іншого телефону', qrW: 'У браузері: iPhone та Android', qrA: 'Файл APK: лише Android', warn: {SeeColor: 'Телефон може помилитися. Не покладайтеся лише на нього, коли переходите дорогу.'}, code: 'Код і опис на GitHub',
@@ -127,7 +133,8 @@ uk: {
   f: ['Автор:', 'Відкритий код, ліцензія MIT. Код написав ШІ-асистент Claude (Anthropic) за завданням автора.']
 },
 ru: {
-  title: 'Приложения для речи, слуха и зрения', apps: 'Приложения', how: 'Как установить', trust: 'О проекте',
+  title: 'Бесплатные приложения для речи, слуха и зрения: Android и браузер',
+  desc: 'Пять бесплатных приложений: общение при афазии и без голоса, речь собеседника текстом, упражнения для речи, лупа, чтение текста вслух и названия цветов при дальтонизме.', apps: 'Приложения', how: 'Как установить', trust: 'О проекте',
   h1: 'Пять приложений для тех, кому трудно говорить, слышать, видеть или различать цвета',
   lead: 'Бесплатно, без рекламы и регистрации. Открываются в браузере или устанавливаются на Android. Выберите, что сейчас трудно:',
   apk: 'Скачать для Android', apkS: 'Файл APK, ≈{n} МБ', web: 'Открыть в браузере', webS: 'Ничего не устанавливать', qr: 'QR-код для другого телефона', qrW: 'В браузере: iPhone и Android', qrA: 'Файл APK: только Android', warn: {SeeColor: 'Телефон может ошибиться. Не полагайтесь только на него при переходе дороги.'}, code: 'Код и описание на GitHub',
@@ -145,7 +152,8 @@ ru: {
   f: ['Автор:', 'Открытый код, лицензия MIT. Код написал ИИ-ассистент Claude (Anthropic) по заданию автора.']
 },
 en: {
-  title: 'Apps for speech, hearing and sight', apps: 'Apps', how: 'How to install', trust: 'About',
+  title: 'Free apps for speech, hearing and sight: Android and browser',
+  desc: 'Five free apps: communication with aphasia or without a voice, live speech as text, speech practice, a magnifier, text read aloud and colour names for colour blindness.', apps: 'Apps', how: 'How to install', trust: 'About',
   h1: 'Five apps for people who find it hard to speak, hear, see or tell colours apart',
   lead: 'Free, no ads, no sign-up. Open them in the browser or install them on Android. Choose what is hard right now:',
   apk: 'Download for Android', apkS: 'APK file, ≈{n} MB', web: 'Open in the browser', webS: 'Nothing to install', qr: 'QR code for another phone', qrW: 'In the browser: iPhone and Android', qrA: 'APK file: Android only', warn: {SeeColor: 'The phone can be wrong. Don’t rely on it alone when crossing the road.'}, code: 'Code and details on GitHub',
@@ -175,23 +183,25 @@ const PIC = {
 const pic = n => `<svg viewBox="0 0 200 200" aria-hidden="true">${PIC[n]}</svg>`;
 const $ = i => document.getElementById(i), li = a => a.map(x => `<li>${x}</li>`).join('');
 const site = n => `https://bispalov.github.io/${n}/`, repo = n => `https://github.com/bispalov/${n}`, apk = n => `${repo(n)}/releases/latest/download/${n}.apk`;
-let lang = '';
-try { lang = localStorage.getItem('site.lang') || '' } catch (e) {}
+// сторінки /uk/, /ru/, /en/ створює tools/build.js: у них мова задана адресою
+const PAGE = document.documentElement.dataset.page || '', ROOT = PAGE ? '../' : '';
+let lang = PAGE;
+if (!lang) try { lang = localStorage.getItem('site.lang') || '' } catch (e) {}
 if (!T[lang]) lang = (navigator.languages || [navigator.language || 'uk']).map(l => l.slice(0, 2)).find(l => T[l]) || 'uk';
 const draw = () => {
   const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
   $('nav').innerHTML = [['apps', t.apps], ['how', t.how], ['about', t.trust]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join('');
   $('langs').innerHTML = [['uk', 'Укр', 'Українська'], ['ru', 'Рус', 'Русский'], ['en', 'Eng', 'English']].map(([l, s, f]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${f}" aria-pressed="${l === lang}">${s}</button>`).join('');
-  $('main').innerHTML = `<section class="hero"><img src="img/hero-table.jpg" alt=""><div class="in"><h1>${t.h1}</h1><p>${t.lead}</p></div></section><section class="top" id="apps"><div class="in"><div id="pick">` +
-    APPS.map(([n]) => `<a href="#${n.toLowerCase()}" style="--c:var(--${n.toLowerCase()})"><span class="ph"><img src="img/tile-${n.toLowerCase()}.jpg" width="1120" height="560" alt=""></span><span class="tx"><b>${t.a[n][0]}</b><span class="nm">${pic(n)}${t.a[n][1]}</span></span></a>`).join('') + '</div></div></section>' +
+  $('main').innerHTML = `<section class="hero"><img src="${ROOT}img/hero-table.jpg" alt=""><div class="in"><h1>${t.h1}</h1><p>${t.lead}</p></div></section><section class="top" id="apps"><div class="in"><div id="pick">` +
+    APPS.map(([n]) => `<a href="#${n.toLowerCase()}" style="--c:var(--${n.toLowerCase()})"><span class="ph"><img src="${ROOT}img/tile-${n.toLowerCase()}.jpg" width="1120" height="560" alt=""></span><span class="tx"><b>${t.a[n][0]}</b><span class="nm">${pic(n)}${t.a[n][1]}</span></span></a>`).join('') + '</div></div></section>' +
     APPS.map(([n, mb]) => { const [, name, who, f] = t.a[n], k = n.toLowerCase(); return `<section class="app" id="${k}" style="--c:var(--${k})"><div class="in"><div><div class="hd">${pic(n)}<h2>${name}</h2></div><p class="who">${who}</p><ul>${li(f)}</ul>${t.warn[n] ? `<p class="warn">${t.warn[n]}</p>` : ''}</div>
 <div class="get"><a class="btn apk" href="${apk(n)}">${t.apk}<small>${t.apkS.replace('{n}', mb)}</small></a><a class="btn" href="${site(n)}">${t.web}<small>${t.webS}</small></a>
-<details><summary>${t.qr}</summary><div class="qr">${[['web', t.qrW], ['apk', t.qrA]].map(([q, c]) => `<figure><img src="img/${k}-${q}.png" width="410" height="410" loading="lazy" alt="${name}. ${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div></details><a href="${repo(n)}">${t.code}</a></div></div></section>` }).join('') +
+<details><summary>${t.qr}</summary><div class="qr">${[['web', t.qrW], ['apk', t.qrA]].map(([q, c]) => `<figure><img src="${ROOT}img/${k}-${q}.png" width="410" height="410" loading="lazy" alt="${name}. ${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div></details><a href="${repo(n)}">${t.code}</a></div></div></section>` }).join('') +
     `<section class="how" id="how"><div class="in"><h2>${t.howH}</h2><div class="two"><div><h3>${t.bH}</h3><ul>${li(t.b)}</ul></div><div><h3>${t.aH}</h3><ol>${li(t.al)}</ol></div></div><p class="note">${t.note}</p></div></section>
 <section class="trust" id="about"><div class="in"><h2>${t.tH}</h2><div class="g">${t.t.map(([h, x]) => `<div><h3>${h}</h3><p>${x}</p></div>`).join('')}</div></div></section>`;
   $('foot').innerHTML = `<p>${t.f[0]} <a href="https://github.com/bispalov">@bispalov</a></p><p>${t.f[1]}</p>`;
 };
-$('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('site.lang', lang) } catch (x) {} draw(); document.querySelector(`#langs [data-l=${lang}]`).focus() });
+$('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('site.lang', lang) } catch (x) {} if (PAGE) { location.href = '../' + lang + '/'; return } draw(); document.querySelector(`#langs [data-l=${lang}]`).focus() });
 draw();
 }
 </script>
