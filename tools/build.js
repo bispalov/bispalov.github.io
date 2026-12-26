@@ -31,7 +31,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
     fs.mkdirSync(path.join(root, l), { recursive: true }); fs.writeFileSync(path.join(root, l, 'index.html'), h);
   }
   await b.close();
-  const urls = ['', ...LANGS.map(l => l + '/'), 'uk/afaziya/', ...APPS.map(a => a + '/')];
+  const urls = ['', ...LANGS.map(l => l + '/'), 'uk/afaziya/', 'ru/afaziya/', 'en/aphasia/', ...APPS.map(a => a + '/')];
   fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${B}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${B}sitemap.xml\n`);
 })();
