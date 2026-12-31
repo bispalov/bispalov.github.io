@@ -2,7 +2,7 @@
 // Запускати після кожної зміни index.html:  node tools/build.js   (потрібен playwright)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), B = 'https://bispalov.github.io/', LANGS = ['uk', 'ru', 'en'];
-const APPS = ['SeeSay', 'Govorim', 'MyVoice', 'SpeechRehab', 'SeeColor'];
+const APPS = ['SeeSay', 'Govorim', 'MyVoice', 'SpeechRehab', 'SeeColor', 'MyDay'];
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 (async () => {
   const src = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), b = await chromium.launch();
